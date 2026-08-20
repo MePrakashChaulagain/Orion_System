@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 8 Dashboard - Orion System</title>
+    <!-- Font Awesome for Gaming Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --border: #334155;
+            
+            --god: #ef4444;      /* SSS - Crimson Red */
+            --genius: #f59e0b;    /* SS - Gold/Orange */
+            --explorer: #a855f7;  /* S - Purple */
+            --struggler: #3b82f6; /* A - Blue */
+            --failure: #64748b;   /* B - Gray */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            background-color: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            background-color: var(--accent);
+            color: var(--bg-color);
+        }
+
+        .container {
+            flex: 1;
+            padding: 1.5rem 4%;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .stats-summary {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .stat-pill {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            flex: 1;
+            min-width: 130px;
+            text-align: center;
+        }
+
+        .stat-pill span {
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .table-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Gaming Badge Styling */
+        .badge {
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .badge-god { background-color: rgba(239, 68, 68, 0.2); color: var(--god); border: 2px solid var(--god); text-shadow: 0 0 8px rgba(239, 68, 68, 0.4); }
+        .badge-genius { background-color: rgba(245, 158, 11, 0.2); color: var(--genius); border: 2px solid var(--genius); text-shadow: 0 0 8px rgba(245, 158, 11, 0.4); }
+        .badge-explorer { background-color: rgba(168, 85, 247, 0.2); color: var(--explorer); border: 2px solid var(--explorer); }
+        .badge-struggler { background-color: rgba(59, 130, 246, 0.2); color: var(--struggler); border: 2px solid var(--struggler); }
+        .badge-failure { background-color: rgba(100, 116, 139, 0.2); color: var(--failure); border: 2px solid var(--failure); }
+
+        footer {
+            text-align: center;
+            padding: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+
+        /* Media Query adjustments for larger screens */
+        @media(min-width: 768px) {
+            .stats-summary {
+                width: auto;
+            }
+            .stat-pill {
+                flex: unset;
+                min-width: unset;
+                text-align: left;
+            }
+            .dashboard-header h2 {
+                font-size: 1.8rem;
+            }
+            th, td {
+                padding: 1rem 1.5rem;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">⚡ Orion System</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="class_8.html" class="active">Class 8</a>
+            <a href="class_7.html">Class 7</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <div>
+                <h2>Class 8 Student Standings</h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem;">Sorted automatically from highest batch to lowest</p>
+            </div>
+            <div class="stats-summary">
+                <div class="stat-pill">Total Students: <span id="total-students">0</span></div>
+                <div class="stat-pill">Section: <span>Grade 8</span></div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.N.</th>
+                        <th>Student Name</th>
+                        <th>Current Points</th>
+                        <th>Assigned Batch</th>
+                        <th>Homework Modifier</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body">
+                    <!-- Data injected via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>Orion System &copy; 2026 | Developer: <strong>Prakash Chaulagain</strong></p>
+    </footer>
+
+    <script>
+        const class8Students = [
+            { name: "Abhimanyu B.K", points: 0 },
+            { name: "Binita Singh", points: 25 },
+            { name: "Binita Upadhyaya", points: 50 },
+            { name: "Bipana B.K", points: 30 },
+            { name: "Harimaya B.K", points: 18 },
+            { name: "Henisha Malla", points: 68 },
+            { name: "Lokesh Rokaya", points: 25 },
+            { name: "Lokraj B.K", points: 11 },
+            { name: "Nisha Sharma", points: 33 },
+            { name: "Puja Nepali", points: 25 },
+            { name: "Sabin Regmi", points: 40 },
+            { name: "Sujal Rokaya", points: 2 },
+            { name: "Sushant Chunara", points: 37 },
+            { name: "Sushma B.C", points: 36 },
+            
+        ];
+
+        function getBatchDetails(points) {
+            if (points >= 95) {
+                return { name: "God Batch [SSS]", icon: "fa-solid fa-crown", class: "badge-god", homework: "50% Less", rank: 1 };
+            } else if (points >= 80) {
+                return { name: "Genius Batch [SS]", icon: "fa-solid fa-fire", class: "badge-genius", homework: "30% Less", rank: 2 };
+            } else if (points >= 50) {
+                return { name: "Explorer Batch [S]", icon: "fa-solid fa-bolt", class: "badge-explorer", homework: "10% Less", rank: 3 };
+            } else if (points >= 35) {
+                return { name: "Struggler Batch [A]", icon: "fa-solid fa-shield", class: "badge-struggler", homework: "Normal", rank: 4 };
+            } else {
+                return { name: "Failure Batch [B]", icon: "fa-solid fa-triangle-exclamation", class: "badge-failure", homework: "150% Extra", rank: 5 };
+            }
+        }
+
+        function renderDashboard() {
+            const processedStudents = class8Students.map(student => ({
+                ...student,
+                batchInfo: getBatchDetails(student.points)
+            }));
+
+            processedStudents.sort((a, b) => {
+                if (a.batchInfo.rank !== b.batchInfo.rank) {
+                    return a.batchInfo.rank - b.batchInfo.rank;
+                }
+                return b.points - a.points;
+            });
+
+            document.getElementById('total-students').textContent = processedStudents.length;
+
+            const tbody = document.getElementById('student-table-body');
+            tbody.innerHTML = "";
+
+            processedStudents.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${student.name}</td>
+                    <td>${student.points}</td>
+                    <td>
+                        <span class="badge ${student.batchInfo.class}">
+                            <i class="${student.batchInfo.icon}"></i> ${student.batchInfo.name}
+                        </span>
+                    </td>
+                    <td>${student.batchInfo.homework}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        window.onload = renderDashboard;
+    </script>
+</body>
+</html>
